@@ -726,9 +726,9 @@ td {
 // Apne SEPARATE BusinessTrack Supabase project
 // ka URL aur anon/publishable key yahan paste karein.
 
-const SUPABASE_URL = "YOUR_BUSINESSTRACK_SUPABASE_URL";
+const SUPABASE_URL = "https://sojtlbqajebwwjsdklzf.supabase.co";
 
-const SUPABASE_KEY = "YOUR_BUSINESSTRACK_SUPABASE_ANON_KEY";
+const SUPABASE_KEY = "sb_publishable_cw7nkLiRSyAtOdHud0RMCw_6yhYOZ_7";
 
 const configured =
     SUPABASE_URL.startsWith("https://") &&
@@ -862,7 +862,7 @@ $("authForm").onsubmit = async function(e) {
         });
 
         if (!result.error) {
-            notify("Account created. Check your email if verification is enabled.");
+            notify(result.data.session ? "Account created successfully." : "Account created. Check your email to verify, then sign in.");
         }
 
     } else {
@@ -1665,7 +1665,7 @@ function openForm(type, id = null) {
     const config = configs[type];
 
     const old = id
-        ? records[type].find(item => item.id === id)
+        ? records[type].find(item => String(item.id) === String(id))
         : {};
 
     const fieldsHTML = config.fields.map(
@@ -1938,7 +1938,7 @@ function render() {
 if (!configured) {
 
     $("authSubtitle").textContent =
-        "Configure your separate BusinessTrack Supabase project to start.";
+        "BusinessTrack is not configured. Check the Supabase URL and publishable key.";
 
 }
 
