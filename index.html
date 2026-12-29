@@ -119,6 +119,418 @@ td{padding:12px 10px;border-bottom:1px solid #edf1f0;font-size:13px}
  .cards{grid-template-columns:1fr}
  .auth-actions{flex-direction:column}
 }
+ 
+/* =========================================
+   BUSINESS TRACK - RESPONSIVE OPTIMIZATION
+   Mobile | Tablet | Desktop
+========================================= */
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+    touch-action: manipulation;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.main,
+.layout,
+.panel,
+.stat,
+.section-grid,
+.cards {
+    min-width: 0;
+}
+
+.main {
+    width: 100%;
+}
+
+.page-head > div,
+.panel-head > *,
+.stat-top > * {
+    min-width: 0;
+}
+
+.stat strong {
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.table-wrap {
+    max-width: 100%;
+    scrollbar-width: thin;
+}
+
+.table-wrap table {
+    min-width: 620px;
+}
+
+.table-wrap::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background: #c8d8d5;
+    border-radius: 10px;
+}
+
+.field input,
+.field select,
+.field textarea,
+.toolbar input,
+.toolbar select {
+    min-height: 44px;
+    font-size: 14px;
+}
+
+.btn,
+.nav-btn,
+.row-actions button {
+    min-height: 42px;
+}
+
+.modal {
+    width: min(550px, 100%);
+    overflow-x: hidden;
+}
+
+.modal form {
+    min-width: 0;
+}
+
+.form-grid {
+    min-width: 0;
+}
+
+.toast {
+    overflow-wrap: anywhere;
+}
+
+/* Large desktop */
+@media (min-width: 1200px) {
+    .layout {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .main {
+        padding: 32px 38px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .section-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+}
+
+/* Small desktop and tablets */
+@media (max-width: 1024px) {
+    .layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets */
+@media (min-width: 651px) and (max-width: 900px) {
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .layout {
+        grid-template-columns: 165px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        padding: 12px 8px;
+    }
+
+    .nav-btn {
+        padding: 10px 8px;
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    .main {
+        padding: 16px;
+    }
+
+    .page-head h1 {
+        font-size: 22px;
+    }
+
+    .stat {
+        padding: 13px;
+    }
+
+    .stat strong {
+        font-size: 20px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .topbar {
+        height: 60px;
+        padding: 0 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+        gap: 7px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .layout {
+        display: block;
+        min-height: calc(100vh - 60px);
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 60px;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 5px;
+        padding: 8px;
+        scrollbar-width: none;
+        background: white;
+        z-index: 10;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .nav-btn {
+        flex: 0 0 auto;
+        width: auto;
+        min-height: 42px;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .main {
+        padding: 14px;
+    }
+
+    .page-head {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    .page-head h1 {
+        font-size: 22px;
+    }
+
+    .page-head .actions {
+        width: 100%;
+    }
+
+    .page-head .actions button {
+        flex: 1;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat {
+        padding: 12px;
+        border-radius: 11px;
+    }
+
+    .stat-top {
+        font-size: 11px;
+    }
+
+    .stat strong {
+        font-size: clamp(15px, 4.5vw, 20px);
+        margin-top: 9px;
+    }
+
+    .stat small {
+        font-size: 10px;
+    }
+
+    .section-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .panel {
+        padding: 13px;
+        margin-bottom: 12px;
+    }
+
+    .panel-head {
+        flex-wrap: wrap;
+    }
+
+    .toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar input,
+    .toolbar select {
+        width: 100%;
+        max-width: none;
+    }
+
+    .row-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .modal-backdrop {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .modal {
+        width: 100%;
+        max-height: 90dvh;
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .modal-footer {
+        position: sticky;
+        bottom: -15px;
+        background: white;
+        padding: 12px 0 5px;
+    }
+
+    .modal-footer button {
+        flex: 1;
+    }
+
+    .auth-screen {
+        padding: 14px;
+    }
+
+    .auth-box {
+        padding: 21px;
+    }
+
+    .user-chip {
+        display: none;
+    }
+
+    .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+    }
+}
+
+/* Very small mobile */
+@media (max-width: 380px) {
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main {
+        padding: 11px;
+    }
+
+    .nav-btn {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .auth-actions {
+        flex-direction: column;
+    }
+
+    .page-head h1 {
+        font-size: 20px;
+    }
+}
+
+/* Touchscreen accessibility */
+@media (hover: none) {
+    .btn:hover {
+        background: var(--primary);
+    }
+
+    .btn.secondary:hover {
+        background: #edf4f3;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
 
